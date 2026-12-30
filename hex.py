@@ -3,9 +3,10 @@ from matplotlib import patches
 import numpy as np
 
 from scale_box import add_scale_box
+from setup_figure import setup_figure
 
 # Assume a margin on letter paper
-margin = 0.75#inches
+margin = 0.5#inches
 w = 8.5 - margin*2 #inches
 h = 11 - margin*2 #inches
 
@@ -128,45 +129,36 @@ def plot_hexagons(a,ax,mark=None):
             ax.plot(xvals,yvals,color="Gray",lw=thin)
 
 
-
-
-
-
-
-
 if __name__=="__main__":
 
     # Generate a bunch of pages for different side lengths
-    for a in [0.25,0.5,0.75,1,1.125,1.5,2,2.25,2.5,3]:
+    for a in [0.25,0.5,0.75,1,1.125,1.5,2,2.25,2.5]:
         ## HEXAGONS
-        plt.figure(figsize=(w,h))
-        ax = plt.subplot(111)
+        fig, ax = setup_figure(w,h)
         plot_hexagons(a,ax)
         add_scale_box(ax,margin)
         ax.set_axis_off()
         # plt.show()
         plt.savefig(f"PDFs/hexagons_letter_{a:.3f}in.pdf",format="pdf",
-                    bbox_inches="tight",pad_inches=margin)
+                    pad_inches=margin, bbox_inches=None)
         plt.close()
 
         ## HALF-HEXAGONS
-        plt.figure(figsize=(w,h))
-        ax = plt.subplot(111)
+        fig, ax = setup_figure(w,h)
         plot_hexagons(a,ax,mark="half")
         add_scale_box(ax,margin)
         ax.set_axis_off()
-        plt.savefig(f"PDFs/halfhex_letter_{a:.2f}in.pdf",format="pdf",
-                    bbox_inches="tight",pad_inches=margin)
+        plt.savefig(f"PDFs/halfhex_letter_{a:.3f}in.pdf",format="pdf",
+                    pad_inches=margin, bbox_inches=None)
         plt.close()
 
         ## KITES
         ## Crowns: two kites together, only cut half the lines
-        plt.figure(figsize=(w,h))
-        ax = plt.subplot(111)
+        fig, ax = setup_figure(w,h)
         plot_hexagons(a,ax,mark="kite")
         add_scale_box(ax,margin)
         ax.set_axis_off()
         # plt.show()
         plt.savefig(f"PDFs/kites_letter_{a:.3f}in.pdf",format="pdf",
-                    bbox_inches="tight",pad_inches=margin)
+                    pad_inches=margin, bbox_inches=None)
         plt.close()

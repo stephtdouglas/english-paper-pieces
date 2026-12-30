@@ -2,9 +2,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from scale_box import add_scale_box
+from setup_figure import setup_figure
 
 # Assume a margin on letter paper
-margin = 0.75#inches
+margin = 0.5#inches
 w = 8.5 - margin*2 #inches
 h = 11 - margin*2 #inches
 
@@ -28,9 +29,6 @@ def plot_diamonds_6pt(a,ax,mark=None):
     # Set line widths based on piece size
     thick = min(a,1)
     thin = max(0.5,thick/2)
-    # Set axis limits
-    ax.set_xlim(0,w)
-    ax.set_ylim(0,h)
 
     # Plot vertical lines
     vsep = a*np.sqrt(3)/2
@@ -69,25 +67,23 @@ def plot_diamonds_6pt(a,ax,mark=None):
 
 if __name__=="__main__":
     # Generate a bunch of pages for different side lengths
-    for a in [0.25,0.5,0.75,1,1.125,1.5,2,2.25,2.5,3]:
+    for a in [0.25,0.5,0.75,1,1.125,1.5,2,2.25,2.5]:
         ## DIAMONDS
-        plt.figure(figsize=(w,h))
-        ax = plt.subplot(111)
+        fig, ax = setup_figure(w,h)
         plot_diamonds_6pt(a,ax)
         add_scale_box(ax,margin)
         ax.set_axis_off()
         plt.savefig(f"PDFs/diamonds_6pt_letter_{a:.3f}in.pdf",format="pdf",
-                    bbox_inches="tight",pad_inches=margin)
+                    pad_inches=margin, bbox_inches=None)
         plt.close()
 
         ## JEWELS
-        plt.figure(figsize=(w,h))
-        ax = plt.subplot(111)
+        fig, ax = setup_figure(w,h)
         # To get a jewel of the desired size, need to start with
         # diamonds that are 2x as large as desired
         plot_diamonds_6pt(a*2,ax,mark="jewel")
         add_scale_box(ax,margin)
         ax.set_axis_off()
         plt.savefig(f"PDFs/jewels_letter_{a:.3f}in.pdf",format="pdf",
-                    bbox_inches="tight",pad_inches=margin)
+                    pad_inches=margin, bbox_inches=None)
         plt.close()

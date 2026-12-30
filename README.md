@@ -4,7 +4,7 @@ Code to produce simple geometric shapes for EPP.
 
 I have not optimized the code at all; the resulting templates include extra lines and partial shapes. I do not recommend using these templates for hexagons larger than 2 inches per side because you will waste a lot of paper. 
 
-Use the code and templates at your own risk. Measure the 1-inch scale box to ensure you have printed each sheet at the correct size before cutting. 
+Use the code and templates at your own risk. Set your printer's settings to a scale of 100%, and measure the 1-inch scale box to ensure you have printed each sheet at the correct size before cutting. 
 
 If you use the templates successfully, I would appreciate a shoutout on Instagram [@/AScientistSewing](https://instagram.com/ascientistsewing) and/or BlueSky [@/StephTDouglas](https://bsky.app/profile/stephtdouglas.bsky.social).
 

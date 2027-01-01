@@ -14,6 +14,8 @@ Currently implemented:
 - Hexagons
 - Half-hexagons
 - Kites
+- Octagons
+- 8-point or 45-degree Diamonds
 
 To make crowns (1/3 of a hexagon), use the "kites" template and only cut on half of the lines. One crown = two kites. 
 

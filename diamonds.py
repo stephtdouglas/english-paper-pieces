@@ -65,10 +65,77 @@ def plot_diamonds_6pt(a,ax,mark=None):
             yvals = m*xvals + b
             ax.plot(xvals,yvals,color="Gray",lw=thin)
 
+def plot_diamonds_npt(a,ax,n=8,p=None):
+    """
+    Plot a page of tiled diamonds. 
+
+    Inputs
+    ------
+    a: float, side-length of each diamond in inches
+
+    ax: Matplotlib Axes instance on which to plot the shapes
+
+    n: integer, number of diamonds that make a complete shape when their
+                points are tiled together. (Default=8)
+    
+    p: float (optional), angle of the diamond's narrow point in degrees. 
+                If p is provided, any value for n will be ignored
+
+    """
+    # Calculate the diamond point size
+    if p is None:
+        p = 360 / n # degrees
+    else:
+        n = 360 / p 
+    prad = p * np.pi / 180 # radians
+    print(f"{n} points and {p:.1f} degrees at the point")
+    # print(n,p,prad)
+
+    # Set line widths based on piece size
+    thick = min(a,1)
+    thin = max(0.5,thick/2)
+
+    ### Calculate slope of angled lines
+    rise = np.cos(prad) # times a, but it will cancel out
+    run = np.sin(prad) # times a, but it will cancel out
+    m = rise / run
+    piece_height = rise + a
+    piece_width = run * a
+    ncols = int(h // piece_height) + 1
+
+    # Find the lowest line that will appear above the x-axis
+    # if x=w, y=mx+b -> b=y-mx=0-(m*w)
+    min_b = -1*m*w
+    n_low = min_b // piece_width
+    blow = rise * a + n_low * piece_width
+    yintercepts = np.arange(blow,h,a)
+
+    # Plot vertical lines
+    vlocs = np.arange(0,w,piece_width)
+    for vloc in vlocs:
+        ax.axvline(vloc,color="Gray",lw=thick)
+
+    # Plot angled lines
+    xvals = np.linspace(0,w,10)
+    for b in yintercepts:
+        yvals = m*xvals + b
+        ax.plot(xvals,yvals,color="Gray",lw=thick)
+
+
+
 if __name__=="__main__":
     # Generate a bunch of pages for different side lengths
-    for a in [0.25,0.5,0.75,1,1.125,1.5,2,2.25,2.5]:
-        ## DIAMONDS
+    for a in [0.25,0.5,0.75,1,1.125,1.5,2]:
+        ## 8-POINT DIAMONDS
+        fig, ax = setup_figure(w,h)
+        plot_diamonds_npt(a,ax,n=8)
+        add_scale_box(ax,margin)
+        ax.set_axis_off()
+        plt.savefig(f"PDFs/diamonds_8pt_letter_{a:.3f}in.pdf",format="pdf",
+                    pad_inches=margin, bbox_inches=None)
+        plt.close()
+
+        ## 6-POINT DIAMONDS
         fig, ax = setup_figure(w,h)
         plot_diamonds_6pt(a,ax)
         add_scale_box(ax,margin)
